@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Scrapbook Birthday</title>
+<style>
+:root{
+--bg:#f7e8eb;--pink:#d89fb0;--dark:#b97d91;--paper:#fff8f6;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;font-family:Georgia,serif}
+body{
+background:
+linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)),
+repeating-linear-gradient(0deg,#f7e8eb 0 24px,#f3dfe5 24px 48px),
+repeating-linear-gradient(90deg,transparent 0 24px,#ffffff33 24px 48px);
+}
+body:before{
+content:"";position:fixed;inset:0;pointer-events:none;opacity:.08;
+background-image:radial-gradient(#000 1px,transparent 1px);
+background-size:4px 4px;
+}
+.decor{position:absolute;font-size:40px;opacity:.5;pointer-events:none}
+.d1{top:5%;left:7%}.d2{top:8%;right:10%}.d3{bottom:10%;left:8%}.d4{bottom:8%;right:8%}
+.container{height:100%;display:flex;align-items:center;justify-content:center}
+.envelope-wrapper{position:relative;width:min(380px,90vw);height:280px;transition:1s}
+.envelope-back,.envelope-bottom,.envelope-flap{position:absolute;inset:0;border-radius:14px}
+.envelope-back{background:#e7bcc8;box-shadow:0 20px 50px rgba(0,0,0,.12)}
+.letter{position:absolute;left:4%;bottom:10px;width:92%;height:90%;background:var(--paper);border-radius:8px;z-index:2}
+.envelope-bottom{background:#f0d2da;clip-path:polygon(0 100%,100% 100%,50% 50%)}
+.envelope-flap{background:#f0d2da;clip-path:polygon(0 0,100% 0,50% 52%);transform-origin:top;transition:.9s}
+.wax-seal{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:#d88fa3;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;z-index:5}
+.open1 .envelope-flap{transform:rotateX(180deg)}
+.open1 .wax-seal{opacity:0;transform:translate(-50%,-50%) scale(0)}
+.open2 .letter{transform:translateY(-130px)}
+.fade{opacity:0;transform:scale(.9)}
+.video-screen,.ending-screen{display:none;opacity:0;position:absolute;inset:0;align-items:center;justify-content:center;transition:1.2s}
+.frame{padding:8px;background:white;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.12)}
+.video-wrap{width:min(42vh,360px);border-radius:16px;overflow:hidden}
+video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;transition:opacity 1.2s}
+.endbox{background:rgba(255,248,246,.9);padding:40px;border-radius:24px;text-align:center}
+h1{font-weight:400;color:#7d4f57;margin-bottom:12px}
+p{color:#9a7080;line-height:1.7}
+.blink-effect{position:absolute;width:20px;height:20px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff,rgba(255,182,193,.8),transparent);animation:blink .6s forwards;transform:translate(-50%,-50%)}
+@keyframes blink{to{transform:translate(-50%,-50%) scale(2.5);opacity:0}}
+</style>
+</head>
+<body>
+<div class="decor d1">✿</div><div class="decor d2">❀</div><div class="decor d3">✿</div><div class="decor d4">❀</div>
+
+<div class="container">
+<div class="envelope-wrapper" id="env">
+<div class="envelope-back"></div>
+<div class="letter"></div>
+<div class="envelope-flap"></div>
+<div class="envelope-bottom"></div>
+<div class="wax-seal" onclick="openCard()">❀</div>
+</div>
+
+<div class="video-screen" id="vs">
+<div class="frame"><div class="video-wrap">
+<video id="v" playsinline><source src="video1.mp4"></video>
+</div></div>
+</div>
+
+<div class="ending-screen" id="end">
+<div class="endbox">
+<h1>Happy Birthday</h1>
+<p>for all the memories,<br>and the ones yet to come.</p>
+</div>
+</div>
+</div>
+
+<script>
+document.addEventListener("click",e=>{
+const b=document.createElement("div");
+b.className="blink-effect";
+b.style.left=e.clientX+"px"; b.style.top=e.clientY+"px";
+document.body.appendChild(b);
+setTimeout(()=>b.remove(),600);
+});
+
+const env=document.getElementById("env"),vs=document.getElementById("vs"),v=document.getElementById("v"),end=document.getElementById("end");
+let active=1;
+
+function openCard(){
+env.classList.add("open1");
+setTimeout(()=>{
+env.classList.add("open2");
+setTimeout(()=>{
+env.classList.add("fade");
+setTimeout(()=>{
+env.style.display="none";
+vs.style.display="flex";
+requestAnimationFrame(()=>vs.style.opacity=1);
+v.play().catch(()=>{});
+},800);
+},1200);
+},800);
+}
+
+v.onended=()=>{
+if(active===1){
+v.style.opacity=0;
+setTimeout(()=>{
+v.src="video2.mp4";
+v.load();
+v.onloadeddata=()=>{
+v.play();
+requestAnimationFrame(()=>v.style.opacity=1);
+};
+active=2;
+},1200);
+}else{
+vs.style.opacity=0;
+setTimeout(()=>{
+vs.style.display="none";
+end.style.display="flex";
+requestAnimationFrame(()=>end.style.opacity=1);
+},1000);
+}
+};
+</script>
+</body>
+</html>
